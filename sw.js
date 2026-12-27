@@ -1,4 +1,4 @@
-const prefix='cold-jokes-'+self.registration.scope,version=prefix+'-4.1'
+const prefix='cold-jokes-'+self.registration.scope,version=prefix+'-5.0'
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon192.png','./icon512.png'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==version).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
